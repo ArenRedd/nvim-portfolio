@@ -18,8 +18,8 @@ const VANISH = [8, 28];
 const EDIT_ALPHA = 0.95;
 const MESSAGE_ALPHA = 0.97;
 const MESSAGES = [
-  ["i build", "the things", "i want to use."],
-  ["and make them", "feel like somewhere", "i want to be."],
+  ["i build", "cloud systems", "that guard."],
+  ["and automate", "the response when", "an attack lands."],
 ];
 const MSG_MX = 6;
 const MSG_MY = 6;
@@ -32,7 +32,7 @@ const KIND_TINT = { keyword: "keyword", string: "string", number: "number", func
 const KEYWORDS = new Set("import property readonly required default signal alias var let const function return if else for while do switch case break continue new delete typeof instanceof in of true false null undefined this root parent id on async await class extends static local then elseif end nil and or not repeat until struct enum typedef sizeof unsigned signed int long short char float double void bool static_assert goto extern inline export interface type def module require include extend self super yield try catch finally throw throws raise rescue ensure unless begin public private protected internal override virtual abstract namespace using fun val package object companion lambda with as from is elif except pass None True False nameof get set".split(" "));
 const COMMENT = { qml: "//", js: "//", c: "//", lua: "--", ruby: "#", shell: "#", python: "#", text: null };
 const MONO = { name: "", accent: "#ebe6db", bg: "#050505", fg: "#ebe6db", kinds: { keyword: "#ebe6db", string: "#ebe6db", number: "#ebe6db", function: "#ebe6db", type: "#ebe6db", comment: "#ebe6db", text: "#ebe6db" } };
-const NOTE_TEXT = "// systems, developer tools, open source.";
+const NOTE_TEXT = "// cybersecurity, cloud and aws security.";
 const touchMode = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 // Bump when face.webm / face.mp4 / face-track.json / wall.json change. These files are fetched by script, and browsers can keep old copies of
 // script-initiated fetches even through a hard refresh; a new ?v= makes the old cache entries unreachable.
@@ -4185,7 +4185,11 @@ onWidthResize(() => {
   renderWall();
 });
 
+const HAS_SEEN_API = false;
+const HAS_FACE_ASSETS = false;
+
 function markSeen() {
+  if (!HAS_SEEN_API) return;
   let timer = 0;
   const arm = () => {
     clearTimeout(timer);
@@ -4201,6 +4205,7 @@ function markSeen() {
 }
 
 function loadFace() {
+  if (!HAS_FACE_ASSETS) return Promise.resolve(null);
   return new Promise((resolve) => {
     const video = document.createElement("video");
     video.muted = true;

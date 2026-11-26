@@ -1,55 +1,56 @@
-# dev-portfolio-template
+# nvim-portfolio
 
-A Neovim-inspired developer portfolio template with an animated code-wall intro, interactive terminal-style editor, 8 built-in color themes, contribution calendar, and keyboard-first navigation (`j`/`k`, `:theme`, `enter`).
+A Neovim-inspired, terminal-based developer portfolio for **Anandram Mohan** — featuring an animated code-wall intro, interactive editor with keyboard-first navigation (`j`/`k`, `:theme`, `enter`), 8 built-in color schemes, live GitHub contribution data, and zero build dependencies (pure HTML, CSS, and ES modules).
 
-Zero build step required — pure HTML, CSS, and ES modules.
-
-<p align="center">
-  <img src="./assets/demo.gif" alt="Portfolio Demo Reel" width="340" />
-</p>
-
-<p align="center">
-  <a href="./assets/demo.mp4">Watch full HD video (<code>assets/demo.mp4</code>)</a>
-</p>
-
-| Intro & Code Wall | Interactive Editor |
-| :---: | :---: |
-| <img src="./assets/preview-1.png" alt="Intro & Code Wall" width="420" /> | <img src="./assets/preview-2.png" alt="Interactive Editor" width="420" /> |
-| **Projects & Stack** | **Themes & Terminal** |
-| <img src="./assets/preview-3.png" alt="Projects & Stack" width="420" /> | <img src="./assets/preview-4.png" alt="Themes & Terminal" width="420" /> |
+- **Live Website:** [https://nvim.anandram.me](https://nvim.anandram.me)
+- **Main Portfolio:** [https://anandram.me](https://anandram.me)
+- **Source Template:** [pavanjoshi914/dev-portfolio-template](https://github.com/pavanjoshi914/dev-portfolio-template)
 
 ---
 
-## Quick Start (With One AI Prompt)
+## Local Development
 
-1. Click **"Use this template"** on GitHub (or clone this repo).
-2. Open the folder in your AI coding assistant (Cursor, Claude Code, Antigravity, Windsurf, Copilot, etc.).
-3. Copy the prompt from **[`AI_PROMPT.md`](./AI_PROMPT.md)**, paste your resume / bio / links / projects at the bottom, and send it.
-4. Preview locally:
-   ```sh
-   python3 serve.py
-   ```
-   Open `http://localhost:8767/` (intro) and `http://localhost:8767/site/` (editor).
-
----
-
-## Manual Setup
-
-All personal information, links, work history, projects, and talks live in a single file:
-
-- **`portfolio.config.json`** — edit your `identity`, `about`, `links`, `work`, `projects`, and `talks`.
-
-Then regenerate the site files:
+No Node build step or backend server is required at runtime. To preview locally with `Cache-Control: no-store`:
 
 ```sh
-# Offline mode (updates HTML, JS, SVG, content.json, themes using your config)
+python3 serve.py
+```
+
+Open `http://localhost:8767/` (intro) and `http://localhost:8767/site/` (editor). You can also pass a custom port, e.g. `python3 serve.py 8770`.
+
+### Updating Portfolio Data
+
+Personal content lives in `portfolio.config.json`. To refresh static JSON files and live GitHub stats (`github-snapshot.json`, `site/months.json`, `site/stack.json`, `wall.json`, `wall.txt`):
+
+```sh
+# Offline mode (syncs portfolio.config.json locally)
 node scripts/build-data.mjs
 
-# Online mode (also fetches your real GitHub repos, languages, contribution calendar & code wall via `gh` CLI)
+# Online mode (fetches live GitHub repos, languages, contributions & code wall via `gh` CLI)
 node scripts/build-data.mjs --fetch-github
 ```
 
-> **Note:** Online mode requires the [GitHub CLI (`gh`)](https://cli.github.com/) to be installed and authenticated (`gh auth login`).
+> **Note:** Online mode requires the [GitHub CLI (`gh`)](https://cli.github.com/) to be installed and authenticated (`gh auth login`). `serve.py` and `scripts/` are local development/data-generation tools only and are not used in production.
+
+---
+
+## Deployment (GitHub Pages + Custom Subdomain)
+
+This repository deploys automatically as a static site to GitHub Pages via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml):
+
+- **Trigger:** Pushes to `main` or manual `workflow_dispatch`
+- **Custom Domain:** Configured via [`CNAME`](./CNAME) (`nvim.anandram.me`) at root `/`
+- **Actions used:** `actions/checkout@v4`, `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, `actions/deploy-pages@v4`
+
+### DNS Configuration
+
+To point the `nvim` subdomain to GitHub Pages without affecting the root domain (`anandram.me`):
+
+| Type | Host | Target | TTL |
+|---|---|---|---|
+| `CNAME` | `nvim` | `arenredd.github.io` | Automatic |
+
+Once DNS propagates, enable **Enforce HTTPS** in the repository's **Settings → Pages** panel.
 
 ---
 
@@ -57,34 +58,18 @@ node scripts/build-data.mjs --fetch-github
 
 | Path | Purpose |
 |---|---|
-| `portfolio.config.json` | **Single source of truth** for all your personal info, projects, work, and talks |
-| `AI_PROMPT.md` | One-prompt template for AI assistants to personalize the entire site |
-| `scripts/build-data.mjs` | Syncs `portfolio.config.json` into HTML/JS/JSON (with optional `--fetch-github`) |
-| `index.html`, `glimpse.js`, `glimpse.css` | Landing intro with animated code wall and `:theme` switcher |
-| `site/` | Interactive Neovim/terminal-style portfolio (`/site/`) |
-| `site/shots/` | Project screenshots (supports `.png`, `.jpg`, `.webp`, `.svg`) |
-| `site/photos/` | Optional conference/talk photo galleries |
-| `serve.py` | Local dev server with `Cache-Control: no-store` (`python3 serve.py [port]`) |
-| `scripts/build-face.py` | Optional script to generate the looping face-tracking intro layer |
-
----
-
-## Adding Your Own Assets
-
-- **Project Screenshots**: Drop images into `site/shots/` and reference them as `"shots/my-app.png"` in `portfolio.config.json`.
-- **Talk Photos**: Drop photos into `site/photos/<event>/` and reference them in `talks[].photos` in `portfolio.config.json`.
-- **Custom Logo**: Replace the SVG `<path>` in `favicon.svg`, `index.html`, `site/index.html`, and `MARK` in `site/wheel.js`.
-- **Optional Face Intro Layer**: See `scripts/build-face.py` if you want to add a green-screened portrait loop to the intro. Without `face.mp4` / `face.webm` / `face-track.json`, the intro skips the face layer automatically.
-
----
-
-## Deploy
-
-This is a static site. Deploy the root directory directly to **GitHub Pages**, **Vercel**, **Netlify**, or **Cloudflare Pages** with no build command needed.
+| `index.html`, `glimpse.js`, `glimpse.css` | Landing intro with animated code wall and `:theme` switcher (`/`) |
+| `site/` | Interactive Neovim/terminal-style editor (`/site/`) |
+| `assets/`, `intros/` | Bundled fonts and shared intro styles/helpers |
+| `portfolio.config.json` | Personal config (identity, links, work, projects, achievements) |
+| `github-snapshot.json`, `site/months.json`, `site/stack.json` | Pre-baked GitHub stats, monthly commit history, and language/tool stack |
+| `themes.json`, `wall.json`, `wall.txt`, `favicon.svg` | Built-in color themes, code wall snippets, and site icon |
+| `CNAME` | Custom subdomain (`nvim.anandram.me`) for GitHub Pages |
+| `.github/workflows/deploy.yml` | GitHub Actions workflow for GitHub Pages deployment |
+| `serve.py`, `scripts/` | Local dev server and offline/GitHub data-generation scripts |
 
 ---
 
 ## License
 
-This project is licensed under the [MIT License](./LICENSE) — you are free to use, modify, and publish it for your own personal or commercial portfolio as long as the copyright and license notice are included.
-
+This project is licensed under the [MIT License](./LICENSE) (original template copyright © 2026 Pavan Joshi).

@@ -1,5 +1,17 @@
 .DS_Store
+Thumbs.db
 .venv/
 node_modules/
 __pycache__/
 *.pyc
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.tmp
+*.bak
+.cache/
+.vscode/
+.idea/
+_preview_body.png

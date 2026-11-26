@@ -158,15 +158,17 @@ const items = entries.filter((entry) => !entry.parent).map((entry) =>
 );
 
 const bar = createBar(barHost);
+const HAS_SEEN_API = false;
 let seenAt = 0;
 function loadSeen() {
-  if (document.hidden || Date.now() - seenAt < 600e3) return;
+  if (!HAS_SEEN_API || document.hidden || Date.now() - seenAt < 600e3) return;
   seenAt = Date.now();
   load("/api/seen")
     .then((data) => bar.setSeen(data))
     .catch(() => {});
 }
 function markSeen() {
+  if (!HAS_SEEN_API) return;
   let timer = 0;
   const arm = () => {
     clearTimeout(timer);
@@ -180,9 +182,11 @@ function markSeen() {
   document.addEventListener("visibilitychange", arm);
   arm();
 }
-document.addEventListener("visibilitychange", loadSeen);
-loadSeen();
-markSeen();
+if (HAS_SEEN_API) {
+  document.addEventListener("visibilitychange", loadSeen);
+  loadSeen();
+  markSeen();
+}
 const KEYS = { wide: "↑↓ project · ←→ shot · ↩ enter · : cmd", touch: "swipe the wheel · tap to open", closed: "tap ~/Projects ↓ to browse" };
 const paintKeys = () => bar.setKeys(narrow.matches ? (editor.classList.contains("is-tree-open") ? KEYS.touch : KEYS.closed) : matchMedia("(pointer: fine)").matches ? KEYS.wide : KEYS.touch);
 paintKeys();
@@ -382,12 +386,7 @@ function stackSpec() {
     branch: null,
     blocks: [
       { cmd: "stack --languages", out: lang },
-      {
-        cmd: "stack --tools",
-        out: [...grid(stack.tools, 12), { segments: ["numbers: repos with evidence (files, topics, names)"], className: "t-dim" }],
-      },
       ...(stack.ai?.length ? [{ cmd: "stack --ai-tools", out: [...grid(stack.ai, 12), { segments: ["listed by the owner"], className: "t-dim" }] }] : []),
-      { cmd: "stack --site", out: stack.site.map((tool) => ({ segments: [{ icon: tool.icon, letter: tool.name }, " ", [tool.name.padEnd(20)], [tool.via, "t-dim"]] })) },
       calendarBlock(),
     ],
   };
