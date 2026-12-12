@@ -6,6 +6,7 @@ import { createTerminal } from "./terminal.js";
 import { createBlueprint } from "./blueprint.js";
 import { createTips } from "./tip.js";
 import { createLightbox } from "./lightbox.js";
+import { goToPortfolio, initVersionSwitcher } from "./portfolios.js";
 
 const $ = (selector) => document.querySelector(selector);
 const make = (tag, className, text) => {
@@ -88,6 +89,11 @@ let clearTimer = 0;
 let command = null;
 let watch = null;
 let wheel = null;
+const versionSwitcher = initVersionSwitcher({
+  switchNav: $(".switch"),
+  bufferBar: $(".bar-buffers"),
+  isCommandActive: () => command !== null,
+});
 let hero = null;
 let typingBar = false;
 let typingTerm = false;
@@ -708,12 +714,25 @@ function run(text) {
     }
     return scheme(arg);
   }
+  if (name === "versions" || name === "buffers" || name === "ls") {
+    say("");
+    if (arg) {
+      const targetVersion = versionSwitcher.findByName(arg);
+      if (targetVersion) return goToPortfolio(targetVersion);
+    }
+    return versionSwitcher.openMenu();
+  }
   if (name === "e" || name === "edit" || name === "cd") {
     if (arg === ".." && openEntry?.parent) return goTo(entries.find((entry) => entry.id === openEntry.parent));
     const entry = findEntry(arg);
     if (entry) {
       say("");
       return goTo(entry);
+    }
+    const targetVersion = versionSwitcher.findByName(arg);
+    if (targetVersion) {
+      say("");
+      return goToPortfolio(targetVersion);
     }
     return say(`E484: Can't open file ${arg}`);
   }

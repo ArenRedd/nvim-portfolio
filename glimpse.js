@@ -1,4 +1,9 @@
 import { prefersStill, onWidthResize, rng } from "/intros/shared/common.js";
+import { initVersionSwitcher } from "./site/portfolios.js";
+
+initVersionSwitcher({
+  switchNav: document.querySelector(".switch"),
+});
 
 const FONT_PX = 12;
 const CELL_W = 7.2;

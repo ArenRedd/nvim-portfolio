@@ -1,0 +1,334 @@
+/* Monospace amber-accent version switcher for nvim.anandram.me (no rounded chrome). */
+
+.nvim-ver-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nvim-ver-trigger {
+  padding: 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--dim, #7d8581) 45%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--dim, #7d8581);
+  font: 400 11px/1.2 "Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.nvim-ver-trigger:hover,
+.nvim-ver-trigger:focus-visible,
+.nvim-ver-trigger[aria-expanded="true"] {
+  outline: none;
+  color: #d9b36c;
+  border-color: #d9b36c;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nvim-ver-menu {
+  position: fixed;
+  top: 58px;
+  right: 40px;
+  z-index: 60;
+  width: min(310px, calc(100vw - 24px));
+  border: 1px solid color-mix(in srgb, #d9b36c 55%, transparent);
+  border-radius: 0;
+  background: var(--bg, #0c0b0d);
+  color: var(--ink, #d8d1cc);
+  font: 400 12px/1.35 "Plex Mono", ui-monospace, monospace;
+}
+
+.nvim-ver-menu-head {
+  padding: 6px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--dim, #7d8581) 30%, transparent);
+  color: #d9b36c;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.nvim-ver-list {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.nvim-ver-item {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  color: var(--ink, #d8d1cc);
+  text-decoration: none;
+  border-radius: 0;
+}
+
+.nvim-ver-item:hover,
+.nvim-ver-item:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, #d9b36c 14%, transparent);
+  color: #d9b36c;
+}
+
+.nvim-ver-item.is-current {
+  background: color-mix(in srgb, #d9b36c 10%, transparent);
+}
+
+.nvim-ver-key {
+  color: #d9b36c;
+  font-size: 11px;
+}
+
+.nvim-ver-name {
+  font-weight: 500;
+}
+
+.nvim-ver-desc {
+  color: var(--dim, #7d8581);
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nvim-ver-mark {
+  color: #d9b36c;
+  font-size: 10px;
+}
+
+.nvim-ver-all {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--dim, #7d8581) 30%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: #d9b36c;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nvim-ver-all:hover,
+.nvim-ver-all:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, #d9b36c 14%, transparent);
+}
+
+.nvim-ver-footer {
+  padding: 5px 10px;
+  border-top: 1px solid color-mix(in srgb, var(--dim, #7d8581) 25%, transparent);
+  color: var(--dim, #7d8581);
+  font-size: 10px;
+}
+
+/* Status-line buffer list on the right */
+.bar-buffers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  margin-right: 32px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bar-buffers::-webkit-scrollbar {
+  display: none;
+}
+
+.nvim-buf {
+  flex: none;
+  color: var(--dim, #7d8581);
+  font: 400 10px/13px "Plex Mono", ui-monospace, monospace;
+  text-decoration: none;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+  border-radius: 0;
+}
+
+.nvim-buf:hover,
+.nvim-buf:focus-visible {
+  outline: none;
+  color: var(--ink, #d8d1cc);
+  border-color: color-mix(in srgb, var(--dim, #7d8581) 40%, transparent);
+}
+
+.nvim-buf.is-active {
+  color: #0c0b0d;
+  background: #d9b36c;
+  border-color: #d9b36c;
+}
+
+/* Full-screen grid overlay */
+.nvim-ver-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--bg, #0c0b0d) 96%, transparent);
+  color: var(--ink, #d8d1cc);
+  font-family: "Plex Mono", ui-monospace, monospace;
+}
+
+.nvim-ver-overlay[hidden] {
+  display: none;
+}
+
+.nvim-ver-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid color-mix(in srgb, var(--dim, #7d8581) 35%, transparent);
+}
+
+.nvim-ver-overlay-where {
+  color: #d9b36c;
+  font-size: 12px;
+}
+
+.nvim-ver-overlay-close {
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, #d9b36c 55%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink, #d8d1cc);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.nvim-ver-overlay-close:hover,
+.nvim-ver-overlay-close:focus-visible {
+  outline: none;
+  color: #d9b36c;
+}
+
+.nvim-ver-grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 24px;
+  align-content: start;
+}
+
+.nvim-ver-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--dim, #7d8581) 35%, transparent);
+  border-radius: 0;
+  background: var(--bg, #0c0b0d);
+  color: inherit;
+  text-decoration: none;
+}
+
+.nvim-ver-card:hover,
+.nvim-ver-card:focus-visible,
+.nvim-ver-card.is-current {
+  outline: none;
+  border-color: #d9b36c;
+}
+
+.nvim-ver-card-shot {
+  aspect-ratio: 16 / 9;
+  background: #080808;
+  border-bottom: 1px solid color-mix(in srgb, var(--dim, #7d8581) 25%, transparent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.nvim-ver-card-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nvim-ver-card-missing {
+  color: #d9b36c;
+  font-size: 13px;
+}
+
+.nvim-ver-card-body {
+  padding: 12px;
+}
+
+.nvim-ver-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.nvim-ver-card-desc {
+  margin: 0;
+  color: var(--dim, #7d8581);
+  font-size: 11px;
+}
+
+/* Navigation transition */
+.nvim-ver-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #0c0b0d;
+  font-family: "Plex Mono", ui-monospace, monospace;
+}
+
+.nvim-ver-transition-box {
+  padding: 18px 22px;
+  border: 1px solid #d9b36c;
+  border-radius: 0;
+  background: #050505;
+}
+
+.nvim-ver-transition-cmd {
+  margin: 0;
+  color: #d9b36c;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nvim-ver-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  background: #d9b36c;
+}
+
+.nvim-ver-transition-skip {
+  margin: 8px 0 0;
+  color: #7d8581;
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .nvim-ver-menu {
+    right: 16px;
+  }
+
+  .bar-buffers {
+    display: flex;
+    max-width: 55vw;
+    margin-right: 28px;
+  }
+}
