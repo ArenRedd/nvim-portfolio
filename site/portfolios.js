@@ -6,6 +6,7 @@ export const portfolios = [
   { id: "studio", name: "Studio", desc: "Cinematic portrait", url: "https://studio.anandram.me", accent: "#d9480f", key: "4", shot: "/portfolio-shots/studio.png" },
   { id: "dossier", name: "Dossier", desc: "Agent-file HUD", url: "https://dossier.anandram.me", accent: "#2fa4b5", key: "5", shot: "/portfolio-shots/dossier.png" },
   { id: "nvim", name: "Neovim", desc: "Terminal editor", url: "https://nvim.anandram.me", accent: "#d9b36c", key: "6", shot: "/portfolio-shots/nvim.png", transition: "terminal" },
+  { id: "ink", name: "Ink", desc: "Fountain-pen script", url: "https://ink.anandram.me", accent: "#2343c4", key: "7", shot: "/portfolio-shots/ink.png" },
 ];
 
 const LAST_VERSION_KEY = "portfolio-last-version";
