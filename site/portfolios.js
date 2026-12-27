@@ -8,6 +8,7 @@ export const portfolios = [
   { id: "nvim", name: "Neovim", desc: "Terminal editor", url: "https://nvim.anandram.me", accent: "#d9b36c", key: "6", shot: "/portfolio-shots/nvim.png", transition: "terminal" },
   { id: "ink", name: "Ink", desc: "Fountain-pen script", url: "https://ink.anandram.me", accent: "#2343c4", key: "7", shot: "/portfolio-shots/ink.png" },
   { id: "village", name: "Village", desc: "3D cloud village", url: "https://village.anandram.me", accent: "#4f6b2e", key: "8", shot: "/portfolio-shots/village.png" },
+  { id: "3d", name: "3D", desc: "3D bust & timeline", url: "https://3d.anandram.me", accent: "#6f906f", key: "9", shot: "/portfolio-shots/3d.png" },
 ];
 
 const LAST_VERSION_KEY = "portfolio-last-version";
